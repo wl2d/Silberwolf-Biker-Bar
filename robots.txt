@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /uploads/
+Disallow: /_build.py
+Disallow: /nav.js
+
+Sitemap: https://www.silberwolf-bikerbar.de/sitemap.xml
