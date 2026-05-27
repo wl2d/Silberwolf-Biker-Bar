@@ -144,4 +144,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.silberwolf-bikerbar.de/en/jobs.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.silberwolf-bikerbar.de/jobs.html"/>
   </url>
+  <url>
+    <loc>https://www.silberwolf-bikerbar.de/shop.html</loc>
+    <lastmod>2026-05-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.silberwolf-bikerbar.de/shop.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.silberwolf-bikerbar.de/en/shop.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.silberwolf-bikerbar.de/shop.html"/>
+  </url>
+  <url>
+    <loc>https://www.silberwolf-bikerbar.de/en/shop.html</loc>
+    <lastmod>2026-05-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.silberwolf-bikerbar.de/shop.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.silberwolf-bikerbar.de/en/shop.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.silberwolf-bikerbar.de/shop.html"/>
+  </url>
 </urlset>
