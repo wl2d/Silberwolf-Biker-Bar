@@ -35,14 +35,16 @@ REPLACEMENTS = [
     ("Seit 2008 · Dorfplatz 7 · 79865 Grafenhausen",
      "Seit 2008 · Altenhofer Dorfstraße 13 · 16244 Schorfheide"),
 
-    # Phone (none provided) - replace with email or placeholder
+    # Phone — Silberwolf Bikerbar: 033363/523 980
     ('<a href="tel:+4977484411" class="btn btn--ghost btn--lg">+49 7748 4411</a>',
-     '<a href="mailto:info@silberwolf-bikerbar.de" class="btn btn--ghost btn--lg">info@silberwolf-bikerbar.de</a>'),
-    ('<li><a href="tel:+4977484411">+49 7748 4411</a></li>',
-     '<li><span class="text-muted">Telefon · folgt</span></li>'),
-    ('<a href="tel:+4977484411">+49 7748 4411</a>',
-     '<span class="text-muted">Telefon · folgt</span>'),
-    ('+49 7748 4411', 'info@silberwolf-bikerbar.de'),
+     '<a href="tel:+4933363523980" class="btn btn--ghost btn--lg">033363/523 980</a>'),
+    ('tel:+4977484411', 'tel:+4933363523980'),
+    ('+49 7748 4411', '033363/523 980'),
+    # earlier builds shipped a placeholder — replace it with the real number
+    ('<li><span class="text-muted">Telefon · folgt</span></li>',
+     '<li><a href="tel:+4933363523980">033363/523 980</a></li>'),
+    ('<span class="text-muted">Telefon · folgt</span>',
+     '<a href="tel:+4933363523980">033363/523 980</a>'),
 
     # Email + social
     ('howl@silberwolf-bar.de',   'info@silberwolf-bikerbar.de'),
@@ -233,7 +235,7 @@ LOCAL_BUSINESS_BASE = {
     "logo": LOGO_URL,
     "image": HERO["index"],
     "description": "Bikerbar, Restaurant, Eventscheune und Übernachtungen direkt am Werbellinsee in Altenhof / Schorfheide.",
-    "telephone": "",  # not provided yet
+    "telephone": "+49 33363 523980",
     "email": "info@silberwolf-bikerbar.de",
     "address": {
         "@type": "PostalAddress",
