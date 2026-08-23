@@ -328,16 +328,18 @@ p  { color: var(--fg-muted); max-width: 65ch; }
   padding-block: clamp(52px, 7vw, 119px) 0;
   background: linear-gradient(180deg, #dde6ec 0%, #eef0ef 42%, #f6f1ea 74%, #ffffff 100%);
 }
+/* Die Hero-Motive sind freigestellt: sie stehen als Objekt im unteren
+   Drittel, wie das Flugzeug in der Vorlage — kein Bildkasten, keine Kante. */
 .hero__bg {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 66%;
-  background-size: cover; background-position: center 45%;
-  filter: saturate(.82) contrast(1.02);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 34%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 34%);
+  position: absolute; left: 0; right: 0; bottom: 0; height: 74%;
+  background-repeat: no-repeat;
+  background-size: contain; background-position: center bottom;
 }
-.hero__bg::after {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(255,255,255,.62) 0%, rgba(255,255,255,0) 46%);
+/* Schmale Viewports: das Motiv bekommt einen eigenen Streifen unter
+   dem Text, statt sich mit den Knoepfen zu ueberlagern. */
+@media (max-width: 900px) {
+  .hero, .hero--home { min-height: 0; padding-bottom: clamp(190px, 48vw, 330px); }
+  .hero__bg { height: clamp(180px, 46vw, 310px); }
 }
 .hero__content { position: relative; z-index: 2; width: 100%; max-width: var(--page-max-width); margin-inline: auto; padding-inline: 24px; }
 .hero__kicker {
@@ -353,9 +355,11 @@ p  { color: var(--fg-muted); max-width: 65ch; }
 
 /* Startseiten-Hero: Wortmarke links, Aussage rechts — die einzige
    asymmetrische Komposition der Seite. */
-.hero--home { min-height: clamp(600px, 88vh, 900px); }
+.hero--home { min-height: clamp(620px, 92vh, 940px); }
+/* Das Motiv liegt im unteren Drittel links, die Aussage bleibt frei. */
+.hero--home .hero__bg { height: 54%; background-position: 32% bottom; }
 .hero__split {
-  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
   gap: var(--spacing-52); align-items: start;
 }
 .hero__right { padding-top: var(--spacing-16); }
@@ -625,3 +629,80 @@ p  { color: var(--fg-muted); max-width: 65ch; }
   transition: top var(--dur-fast) var(--ease-out);
 }
 .skip-link:focus { top: 8px; }
+
+/* =========================================================
+   SCROLL-EBENE
+   Greift nur, wenn JavaScript die Klasse .js-anim gesetzt hat.
+   Ohne JavaScript ist alles sichtbar und unbewegt.
+   ========================================================= */
+:root {
+  --rv-shift: 30px;
+  --rv-dur:   760ms;
+  --rv-ease:  cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Fortschrittslinie */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 200;
+  background: var(--color-deep-ink);
+  transform: scaleX(0); transform-origin: 0 50%;
+  will-change: transform; pointer-events: none;
+}
+
+/* Einblenden */
+.js-anim .rv {
+  opacity: 0;
+  transform: translate3d(0, var(--rv-shift), 0);
+  transition: opacity var(--rv-dur) var(--rv-ease),
+              transform var(--rv-dur) var(--rv-ease);
+  transition-delay: calc(var(--rv-i, 0) * 85ms);
+}
+.js-anim .rv.is-in { opacity: 1; transform: none; }
+
+/* Ueberschriften fahren aus einer Blende hoch */
+.js-anim .rv-mask { overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; }
+.js-anim .rv-mask .rv-inner {
+  display: block;
+  transform: translate3d(0, 108%, 0);
+  transition: transform 900ms var(--rv-ease);
+  transition-delay: calc(var(--rv-i, 0) * 85ms);
+}
+.js-anim .rv-mask.is-in .rv-inner { transform: none; }
+.js-anim .rv-mask.rv { opacity: 1; transform: none; }   /* Blende statt Fade */
+
+/* Bildflaechen fahren beim Erscheinen leicht zurueck */
+.js-anim .card--feature .card--feature__img,
+.js-anim .room__img {
+  transform: scale(1.07);
+  transition: transform 1100ms var(--rv-ease);
+}
+.js-anim .card--feature.is-in .card--feature__img,
+.js-anim .room.is-in .room__img { transform: scale(1); }
+.js-anim .card--feature.is-in:hover .card--feature__img { transform: scale(1.03); }
+
+/* Galerie: Bilder ziehen sich beim Eintreten scharf */
+.js-anim .gallery__item.rv { transform: translate3d(0, var(--rv-shift), 0) scale(.97); }
+.js-anim .gallery__item.rv.is-in { transform: none; }
+
+/* Hero-Ebenen bewegen sich unterschiedlich schnell (siehe scroll.js) */
+.js-anim .hero__bg,
+.js-anim .wordmark,
+.js-anim .hero__right { will-change: transform; }
+
+/* Navigation verdichtet sich nach dem ersten Scroll */
+.nav { transition: padding var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out); }
+.nav__inner { transition: padding var(--dur-base) var(--ease-out); }
+.nav--scrolled { border-bottom-color: var(--color-deep-ink); }
+.nav--scrolled .nav__inner { padding-block: var(--spacing-11); }
+
+/* Laufband: Tempo und Richtung folgen dem Scrollen */
+.stripe__track { will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js-anim .rv,
+  .js-anim .rv-mask .rv-inner,
+  .js-anim .card--feature__img,
+  .js-anim .room__img { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .scroll-progress { display: none; }
+  .stripe__track { animation: none; }
+}
